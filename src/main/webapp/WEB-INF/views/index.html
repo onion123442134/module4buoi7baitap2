@@ -116,6 +116,25 @@
         a {
             text-decoration: none;
         }
+
+        .pagination {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .pagination a, .pagination span {
+            display: inline-block;
+            margin: 0 4px;
+            padding: 6px 10px;
+            color: #f39c12;
+            background: #1c1f3a;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+        .pagination .active {
+            background: #f39c12;
+            color: #0b0c1a;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -166,6 +185,20 @@
             <a th:href="@{/like/{id}(id=${c.id})}"><button>Like</button></a>
         </p>
     </div>
+</div>
+
+<div class="pagination" th:if="${totalPages != null}">
+    <a th:if="${currentPage > 1}"
+       th:href="@{/(page=${currentPage-1},size=${pageSize})}">Prev</a>
+
+    <span th:each="i : ${#numbers.sequence(1, totalPages)}">
+        <a th:href="@{/(page=${i},size=${pageSize})}"
+           th:classappend="${i == currentPage} ? ' active' : ''"
+           th:text="${i}">1</a>
+    </span>
+
+    <a th:if="${currentPage < totalPages}"
+       th:href="@{/(page=${currentPage+1},size=${pageSize})}">Next</a>
 </div>
 
 </body>

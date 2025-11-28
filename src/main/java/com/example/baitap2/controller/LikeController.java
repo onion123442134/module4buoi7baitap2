@@ -10,8 +10,6 @@ public class LikeController {
 
     @Autowired
     private ICommentService service;
-
-    // changed path to avoid duplicate mapping with CommentController which already has GET /like/{id}
     @PostMapping("/api/like/{id}")
     public String likeApi(@PathVariable("id") Long id) {
         service.like(id);
